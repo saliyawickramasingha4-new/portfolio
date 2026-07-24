@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Admin Portal | Saliya Jayampathi Portfolio</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Admin Stylesheet -->
+  <link href="admin.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ===================================================
+       1. LOGIN SECTION (WHEN NOT AUTHENTICATED)
+       =================================================== -->
+  <div id="loginSection" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo">
+          <span class="bracket">&lt;</span>SJ<span class="bracket">/&gt;</span>
+        </div>
+        <h2>Admin Management Portal</h2>
+        <p>Log in to manage portfolio details, projects & credentials</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="adminUsername"><i class="bi bi-person-fill"></i> Username</label>
+          <input type="text" id="adminUsername" placeholder="Enter username" required value="saliya">
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassword"><i class="bi bi-lock-fill"></i> Password</label>
+          <div class="password-input-box">
+            <input type="password" id="adminPassword" placeholder="Enter password" required value="saliya2026#pass">
+            <button type="button" id="togglePasswordBtn" class="pwd-toggle" aria-label="Toggle password visibility">
+              <i class="bi bi-eye-slash-fill" id="pwdEyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="loginError" class="login-error">
+          <i class="bi bi-exclamation-triangle-fill"></i> Invalid username or password!
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-login">
+          <span>Log In to Portal</span>
+          <i class="bi bi-box-arrow-in-right"></i>
+        </button>
+
+        <div class="login-hint">
+          <p>Default credentials: <strong>saliya</strong> / <strong>saliya2026#pass</strong></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       2. DASHBOARD SECTION (AFTER AUTHENTICATION)
+       =================================================== -->
+  <div id="dashboardSection" class="dashboard-wrapper hidden">
+
+    <!-- Top Admin Bar -->
+    <header class="admin-topbar">
+      <div class="admin-brand">
+        <span class="bracket">&lt;</span>SJ<span class="bracket">/&gt;</span>
+        <span>Portfolio Admin Panel</span>
+      </div>
+
+      <div class="admin-actions">
+        <a href="index.html" target="_blank" class="btn btn-outline-sm">
+          <i class="bi bi-eye-fill"></i> View Live Portfolio
+        </a>
+        <button id="changePassBtn" class="btn btn-outline-sm">
+          <i class="bi bi-key-fill"></i> Change Password
+        </button>
+        <button id="logoutBtn" class="btn btn-danger-sm">
+          <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <div class="admin-container">
+
+      <!-- Navigation Sidebar -->
+      <aside class="admin-sidebar">
+        <nav class="admin-nav">
+          <button class="nav-tab active" data-tab="tab-profile">
+            <i class="bi bi-person-badge-fill"></i> <span>Profile & Hero</span>
+          </button>
+          <button class="nav-tab" data-tab="tab-timeline">
+            <i class="bi bi-journal-bookmark-fill"></i> <span>Education & Timeline</span>
+          </button>
+          <button class="nav-tab" data-tab="tab-skills">
+            <i class="bi bi-tools"></i> <span>Skills & Hardware</span>
+          </button>
+          <button class="nav-tab" data-tab="tab-certs">
+            <i class="bi bi-patch-check-fill"></i> <span>Certifications</span>
+          </button>
+          <button class="nav-tab" data-tab="tab-projects">
+            <i class="bi bi-code-slash"></i> <span>Projects Manager</span>
+          </button>
+          <button class="nav-tab" data-tab="tab-contact">
+            <i class="bi bi-envelope-fill"></i> <span>Contact Details</span>
+          </button>
+          <button class="nav-tab" data-tab="tab-backup">
+            <i class="bi bi-database-fill-gear"></i> <span>Data & Backup</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-info-card">
+          <i class="bi bi-shield-check"></i>
+          <p>Logged in as <strong>Saliya Jayampathi</strong></p>
+        </div>
+      </aside>
+
+      <!-- Main Content Tabs -->
+      <main class="admin-content">
+
+        <!-- TAB 1: PROFILE & HERO -->
+        <section id="tab-profile" class="tab-panel active">
+          <div class="panel-header">
+            <h2><i class="bi bi-person-badge-fill"></i> Profile & Hero Settings</h2>
+            <p>Update main header, roles, lead bio paragraph, and profile photo</p>
+          </div>
+
+          <form id="profileForm" class="admin-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profName">Full Name</label>
+                <input type="text" id="profName" required>
+              </div>
+              <div class="form-group">
+                <label for="profRole">Role Subtitle</label>
+                <input type="text" id="profRole" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profTypedItems">Typed Text Items (Separated by commas)</label>
+              <input type="text" id="profTypedItems" placeholder="Data Science Undergraduate, Machine Learning Enthusiast..." required>
+              <small class="form-hint">These items will alternate automatically in the hero typing animation.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="profLead">Hero Lead Bio Paragraph</label>
+              <textarea id="profLead" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="profAboutIntro">About Section Introduction Text</label>
+              <textarea id="profAboutIntro" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="profImage">Profile Image Path / URL</label>
+              <input type="text" id="profImage" placeholder="assets/profile.png" required>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-lg"></i> Save Profile Settings
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 2: EDUCATION & TIMELINE -->
+        <section id="tab-timeline" class="tab-panel">
+          <div class="panel-header flex-between">
+            <div>
+              <h2><i class="bi bi-journal-bookmark-fill"></i> Education & Experience Timeline</h2>
+              <p>Add, edit or remove academic timeline items</p>
+            </div>
+            <button id="addTimelineBtn" class="btn btn-primary-sm">
+              <i class="bi bi-plus-lg"></i> Add New Timeline Entry
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Years / Period</th>
+                  <th>Title / Role</th>
+                  <th>Institution / Location</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="timelineTableBody">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 3: SKILLS -->
+        <section id="tab-skills" class="tab-panel">
+          <div class="panel-header flex-between">
+            <div>
+              <h2><i class="bi bi-tools"></i> Skills & Hardware Manager</h2>
+              <p>Manage programming languages, AI frameworks, and hardware tools</p>
+            </div>
+            <button id="addSkillBtn" class="btn btn-primary-sm">
+              <i class="bi bi-plus-lg"></i> Add New Skill
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Skill Name</th>
+                  <th>Icon Class / URL</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="skillsTableBody">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 4: CERTIFICATIONS -->
+        <section id="tab-certs" class="tab-panel">
+          <div class="panel-header flex-between">
+            <div>
+              <h2><i class="bi bi-patch-check-fill"></i> Certifications Manager</h2>
+              <p>Add and edit professional certifications & qualifications</p>
+            </div>
+            <button id="addCertBtn" class="btn btn-primary-sm">
+              <i class="bi bi-plus-lg"></i> Add New Certificate
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tag / Domain</th>
+                  <th>Certificate Title</th>
+                  <th>Issuer</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="certsTableBody">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 5: PROJECTS -->
+        <section id="tab-projects" class="tab-panel">
+          <div class="panel-header flex-between">
+            <div>
+              <h2><i class="bi bi-code-slash"></i> Projects Manager</h2>
+              <p>Add new portfolio projects or edit existing ones</p>
+            </div>
+            <button id="addProjectBtn" class="btn btn-primary-sm">
+              <i class="bi bi-plus-lg"></i> Add New Project
+            </button>
+          </div>
+
+          <div class="projects-admin-grid" id="projectsAdminGrid">
+            <!-- Dynamically Populated Project Cards -->
+          </div>
+        </section>
+
+        <!-- TAB 6: CONTACT DETAILS -->
+        <section id="tab-contact" class="tab-panel">
+          <div class="panel-header">
+            <h2><i class="bi bi-envelope-fill"></i> Contact & Social Links</h2>
+            <p>Update your public contact info, location, email, and social profiles</p>
+          </div>
+
+          <form id="contactFormAdmin" class="admin-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactEmail">Email Address</label>
+                <input type="email" id="contactEmail" required>
+              </div>
+              <div class="form-group">
+                <label for="contactLocation">Location</label>
+                <input type="text" id="contactLocation" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactUni">University Name</label>
+              <input type="text" id="contactUni" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="socialLinkedIn">LinkedIn URL</label>
+                <input type="url" id="socialLinkedIn" required>
+              </div>
+              <div class="form-group">
+                <label for="socialGitHub">GitHub URL</label>
+                <input type="url" id="socialGitHub" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="socialKaggle">Kaggle URL</label>
+                <input type="url" id="socialKaggle" required>
+              </div>
+              <div class="form-group">
+                <label for="socialHuggingFace">HuggingFace URL</label>
+                <input type="url" id="socialHuggingFace" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-lg"></i> Save Contact Settings
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 7: DATA BACKUP -->
+        <section id="tab-backup" class="tab-panel">
+          <div class="panel-header">
+            <h2><i class="bi bi-database-fill-gear"></i> Backup & Restore</h2>
+            <p>Export portfolio data as JSON or restore from backup file</p>
+          </div>
+
+          <div class="backup-cards-grid">
+            <div class="backup-card">
+              <div class="backup-icon"><i class="bi bi-download"></i></div>
+              <h3>Export Backup</h3>
+              <p>Download all your current portfolio configuration and project data as a JSON file.</p>
+              <button id="exportDataBtn" class="btn btn-primary-sm">
+                <i class="bi bi-download"></i> Download JSON Backup
+              </button>
+            </div>
+
+            <div class="backup-card">
+              <div class="backup-icon"><i class="bi bi-upload"></i></div>
+              <h3>Restore Backup</h3>
+              <p>Upload a previously exported JSON backup file to overwrite current portfolio data.</p>
+              <input type="file" id="importFileInput" accept=".json" class="hidden">
+              <button id="importDataBtn" class="btn btn-outline-sm">
+                <i class="bi bi-upload"></i> Select Backup File
+              </button>
+            </div>
+
+            <div class="backup-card border-danger">
+              <div class="backup-icon text-danger"><i class="bi bi-arrow-counterclockwise"></i></div>
+              <h3>Reset Default Data</h3>
+              <p>Reset all portfolio data back to original default settings.</p>
+              <button id="resetDataBtn" class="btn btn-danger-sm">
+                <i class="bi bi-trash"></i> Reset to Defaults
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ===================================================
+       MODAL DIALOGS FOR ITEM ADDING & EDITING
+       =================================================== -->
+
+  <!-- ITEM MODAL (Timeline, Skill, Cert, Project, Password) -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Edit Item</h3>
+        <button id="closeModalBtn" class="modal-close"><i class="bi bi-x-lg"></i></button>
+      </div>
+
+      <div id="modalBody" class="modal-body">
+        <!-- Form injected dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">
+    <i class="bi bi-check-circle-fill" id="toastIcon"></i>
+    <span id="toastMsg">Changes saved successfully!</span>
+  </div>
+
+  <!-- Main Admin JavaScript -->
+  <script src="admin.js"></script>
+</body>
+
+</html>
